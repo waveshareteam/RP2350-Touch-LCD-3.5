@@ -284,7 +284,7 @@ void LCD_3IN5_DisplayWindows(UWORD Xstart, UWORD Ystart, UWORD Xend, UWORD Yend,
     LCD_3IN5_SetWindows(Xstart, Ystart, Xend , Yend);
     DEV_Digital_Write(LCD_DC_PIN, 1);
     DEV_Digital_Write(LCD_CS_PIN, 0);
-    for (j = Ystart; j < Yend - 1; j++) {
+    for (j = Ystart; j < Yend; j++) {
         Addr = Xstart + j * LCD_3IN5.WIDTH ;
         DEV_SPI_Write_nByte(&Image[Addr], (Xend-Xstart)*2);
     }
